@@ -12,7 +12,7 @@ export default function AboutUs() {
         {/* Radial gradient for the container to give a faded look */}
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)]"></div>
       </div>
-      <main className="pt-24 pb-24 px-6 md:px-12 lg:px-24 max-w-[1920px] mx-auto flex flex-col gap-32">
+      <main className="pt-24 pb-24 px-6 md:px-12 lg:px-24 max-w-[1920px] mx-auto flex flex-col gap-32 overflow-x-hidden">
         {/* Hero Section: Origins & Philosophy */}
         <section className="relative min-h-[70vh] flex items-center py-10 md:py-16">
           <div className="w-full flex flex-col lg:flex-row items-center gap-12 lg:gap-16 relative z-10">
@@ -36,7 +36,7 @@ export default function AboutUs() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.2 }}
-                className="font-headline text-4xl md:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.1] uppercase"
+                className="font-headline text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.1] uppercase break-words"
               >
                 Architects <br />
                 <span className="text-primary">of the Sky.</span>
@@ -68,8 +68,8 @@ export default function AboutUs() {
               </motion.div>
             </div>
             {/* Right: Holographic Vector Drone Display */}
-            <div className="flex-1 relative h-[450px] md:h-[550px] w-full flex items-center justify-center -mt-10 md:-mt-18 lg:-mt-28">
-              <div className="relative w-[400px] h-[400px]" style={{ perspective: "300px" }}>
+            <div className="flex-1 relative h-[350px] md:h-[550px] w-full flex items-center justify-center -mt-10 md:-mt-18 lg:-mt-28">
+              <div className="relative w-full max-w-[300px] md:max-w-[400px] aspect-square" style={{ perspective: "300px" }}>
                 {/* 3D Scene Wrapper - Tilted down to give isometric view */}
                 <div className="absolute inset-0 w-full h-full" style={{ transformStyle: "preserve-3d", transform: "rotateX(65deg)" }}>
 
@@ -104,7 +104,7 @@ export default function AboutUs() {
                   >
                     {/* Top-Down View (Horizontal Plane) */}
                     <div className="absolute inset-0 flex items-center justify-center" style={{ transform: "translateZ(0px)" }}>
-                      <svg viewBox="-200 -200 400 400" className="w-[350px] h-[350px] overflow-visible drop-shadow-[0_0_15px_rgba(96,165,250,0.6)]">
+                      <svg viewBox="-200 -200 400 400" className="w-[87.5%] h-[87.5%] overflow-visible drop-shadow-[0_0_15px_rgba(96,165,250,0.6)]">
                         <polygon points="0,-150 180,100 100,150 0,120 -100,150 -180,100" fill="rgba(10,15,25,0.7)" stroke="#60A5FA" strokeWidth="2" strokeLinejoin="round" />
                         <polygon points="0,-80 50,50 0,80 -50,50" fill="none" stroke="rgba(96,165,250,0.5)" strokeWidth="1" />
                         <circle cx="0" cy="0" r="4" fill="#fff" className="animate-pulse" />
@@ -113,7 +113,7 @@ export default function AboutUs() {
 
                     {/* Vertical Longitudinal Plane (Side View) */}
                     <div className="absolute inset-0 flex items-center justify-center" style={{ transform: "rotateY(90deg)" }}>
-                      <svg viewBox="-200 -200 400 400" className="w-[350px] h-[350px] overflow-visible">
+                      <svg viewBox="-200 -200 400 400" className="w-[87.5%] h-[87.5%] overflow-visible">
                         <polygon points="0,-150 -40,50 -10,150 10,150 20,50 0,-150" fill="rgba(96,165,250,0.15)" stroke="#60A5FA" strokeWidth="1.5" strokeLinejoin="round" />
                         <polygon points="-20,-50 -40,0 -20,50" fill="none" stroke="rgba(96,165,250,0.5)" strokeWidth="1" />
                       </svg>
@@ -121,19 +121,19 @@ export default function AboutUs() {
 
                     {/* Vertical Transverse Planes (Front/Back Cross Sections) */}
                     <div className="absolute inset-0 flex items-center justify-center" style={{ transform: "rotateX(90deg) translateZ(50px)" }}>
-                      <svg viewBox="-200 -200 400 400" className="w-[350px] h-[350px] overflow-visible">
+                      <svg viewBox="-200 -200 400 400" className="w-[87.5%] h-[87.5%] overflow-visible">
                         <polygon points="-70,0 0,-20 70,0 0,10" fill="rgba(96,165,250,0.15)" stroke="#60A5FA" strokeWidth="1.5" strokeLinejoin="round" />
                       </svg>
                     </div>
 
                     <div className="absolute inset-0 flex items-center justify-center" style={{ transform: "rotateX(90deg) translateZ(-50px)" }}>
-                      <svg viewBox="-200 -200 400 400" className="w-[350px] h-[350px] overflow-visible">
+                      <svg viewBox="-200 -200 400 400" className="w-[87.5%] h-[87.5%] overflow-visible">
                         <polygon points="-140,0 0,-35 140,0 0,15" fill="rgba(96,165,250,0.1)" stroke="#60A5FA" strokeWidth="1.5" strokeLinejoin="round" />
                       </svg>
                     </div>
 
                     <div className="absolute inset-0 flex items-center justify-center" style={{ transform: "rotateX(90deg) translateZ(-120px)" }}>
-                      <svg viewBox="-200 -200 400 400" className="w-[350px] h-[350px] overflow-visible">
+                      <svg viewBox="-200 -200 400 400" className="w-[87.5%] h-[87.5%] overflow-visible">
                         <polygon points="-90,0 0,-25 90,0 0,15" fill="rgba(96,165,250,0.1)" stroke="#60A5FA" strokeWidth="1.5" strokeLinejoin="round" />
                         <polygon points="-40,0 -60,-40 -20,-40" fill="none" stroke="#60A5FA" strokeWidth="1" />
                         <polygon points="40,0 60,-40 20,-40" fill="none" stroke="#60A5FA" strokeWidth="1" />

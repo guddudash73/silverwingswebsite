@@ -94,7 +94,7 @@ function CircularCard({ card }: { card: typeof cards[0] }) {
     <motion.div
       ref={ref}
       style={{ opacity, scale, x, y, rotate }}
-      className="relative w-[380px] h-[380px] shrink-0"
+      className="relative w-[80vw] h-[80vw] sm:w-[380px] sm:h-[380px] shrink-0"
     >
       <div 
         className="w-full h-full border border-white/10 bg-[#111111] overflow-visible flex flex-col justify-center items-center p-10 text-center relative group rounded-full hover:border-white/30 transition-colors duration-500 tactical-shadow"

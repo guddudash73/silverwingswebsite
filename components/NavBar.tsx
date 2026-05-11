@@ -12,7 +12,7 @@ export default function NavBar() {
     <nav
       id="main-navbar"
       aria-label="Main Navigation"
-      className="fixed top-0 w-full z-50 bg-[#111417]/90 backdrop-blur-md px-6 md:px-10 py-4 md:py-6 shadow-[0_20px_40px_rgba(0,0,0,0.4)]"
+      className={`fixed top-0 w-full z-50 px-6 md:px-10 py-4 md:py-6 shadow-[0_20px_40px_rgba(0,0,0,0.4)] transition-colors duration-300 ${isOpen ? 'bg-[#111417]' : 'bg-[#111417]/90 backdrop-blur-md'}`}
     >
       <div className="flex justify-between items-center max-w-[1600px] mx-auto">
         {/* Logo */}

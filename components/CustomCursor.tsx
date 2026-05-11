@@ -9,8 +9,14 @@ export default function CustomCursor() {
   const [hoveredElement, setHoveredElement] = useState<HTMLElement | null>(null);
   const [isClient, setIsClient] = useState(false);
 
+  const [isTouchDevice, setIsTouchDevice] = useState(false);
+
   useEffect(() => {
     setIsClient(true);
+    if (window.matchMedia("(pointer: coarse)").matches) {
+      setIsTouchDevice(true);
+      return;
+    }
     const handleMouseMove = (e: MouseEvent) => {
       setMousePosition({ x: e.clientX, y: e.clientY });
       
@@ -32,7 +38,7 @@ export default function CustomCursor() {
     };
   }, []);
 
-  if (!isClient) return null;
+  if (!isClient || isTouchDevice) return null;
 
   const isHovering = hoveredElement !== null;
   

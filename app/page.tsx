@@ -3,7 +3,6 @@
 import { useRef, useState, useEffect } from "react";
 import Link from "next/link";
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
-import HorizontalScroll from "@/components/HorizontalScroll";
 import ParallaxImage from "@/components/ParallaxImage";
 import CircularCardsSection from "@/components/CircularCardsSection";
 import DroneSequence from "@/components/DroneSequence";
@@ -63,24 +62,39 @@ function WordReveal({ text, delay = 0 }: { text: string; delay?: number }) {
   );
 }
 
+let hasPlayedThisSession = false;
+
 export default function Home() {
-  const [loadingState, setLoadingState] = useState<"startup" | "launching" | "locked">("startup");
+  const [loadingState, setLoadingState] = useState<"startup" | "launching" | "locked">(
+    hasPlayedThisSession ? "locked" : "startup"
+  );
 
   useEffect(() => {
-    // Phase 1: Startup -> Launching
-    const timer1 = setTimeout(() => {
-      setLoadingState("launching");
-    }, 2500);
-
-    // Phase 2: Launching -> Locked
-    const timer2 = setTimeout(() => {
+    // Catch-all: if we somehow restored a stuck state from cache, snap it to locked.
+    if (hasPlayedThisSession && loadingState !== "locked") {
       setLoadingState("locked");
-    }, 3500);
+      return;
+    }
 
-    return () => {
-      clearTimeout(timer1);
-      clearTimeout(timer2);
-    };
+    if (!hasPlayedThisSession) {
+      window.scrollTo(0, 0);
+      hasPlayedThisSession = true;
+      
+      // Phase 1: Startup -> Launching
+      const timer1 = setTimeout(() => {
+        setLoadingState("launching");
+      }, 2500);
+
+      // Phase 2: Launching -> Locked
+      const timer2 = setTimeout(() => {
+        setLoadingState("locked");
+      }, 3500);
+
+      return () => {
+        clearTimeout(timer1);
+        clearTimeout(timer2);
+      };
+    }
   }, []);
 
   const heroRef = useRef<HTMLDivElement>(null);
@@ -110,7 +124,12 @@ export default function Home() {
             >
               <style>{`
                 #main-navbar { opacity: 0 !important; pointer-events: none !important; }
-                body { overflow: hidden !important; }
+                html, body { 
+                  overflow: hidden !important; 
+                  height: 100vh !important; 
+                  touch-action: none !important; 
+                  overscroll-behavior: none !important; 
+                }
               `}</style>
               <div className="flex flex-col items-center gap-6 z-[70]">
                 <div className="font-mono text-primary text-xs md:text-sm tracking-[0.4em] animate-pulse">
@@ -177,7 +196,7 @@ export default function Home() {
               {/* Vector Kamikaze Drone */}
               <svg
                 viewBox="0 0 400 400"
-                className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-[95%] w-[600px] h-[600px] md:w-[1200px] md:h-[1200px] drop-shadow-[0_40px_100px_rgba(96,165,250,0.4)] pointer-events-none"
+                className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-[95%] w-[900px] h-[900px] md:w-[1200px] md:h-[1200px] drop-shadow-[0_40px_100px_rgba(96,165,250,0.4)] pointer-events-none"
               >
                 <defs>
                   <linearGradient id="bodyGrad" x1="0" y1="0" x2="1" y2="0">
@@ -407,13 +426,11 @@ export default function Home() {
           </Reveal>
         </div>
 
-        {/* Horizontal scrolling cards */}
-        <HorizontalScroll>
-          {/* Spacer so the first card starts flush left */}
-          <div className="shrink-0 w-[calc((100vw-80rem)/2+2.5rem)] hidden xl:block" />
-
+        {/* Core Solutions Cards Container */}
+        <div className="max-w-7xl mx-auto px-6 md:px-10 flex flex-col md:flex-row justify-center items-center gap-8 pb-24">
+          
           {/* Card 1 */}
-          <div className="shrink-0 w-[min(85vw,420px)] bg-surface-container-high ghost-border relative group h-[460px] flex flex-col justify-end p-8 overflow-hidden tactical-shadow">
+          <div className="w-full md:w-[380px] lg:w-[420px] bg-surface-container-high ghost-border relative group h-[400px] md:h-[460px] flex flex-col justify-end p-8 overflow-hidden tactical-shadow">
             <div className="absolute top-6 right-6 z-20">
               <span className="material-symbols-outlined text-primary text-3xl">flight_takeoff</span>
             </div>
@@ -434,7 +451,7 @@ export default function Home() {
           </div>
 
           {/* Card 2 */}
-          <div className="shrink-0 w-[min(85vw,420px)] bg-surface-container-high ghost-border relative group h-[460px] flex flex-col justify-end p-8 overflow-hidden tactical-shadow mt-16">
+          <div className="w-full md:w-[380px] lg:w-[420px] bg-surface-container-high ghost-border relative group h-[400px] md:h-[460px] flex flex-col justify-end p-8 overflow-hidden tactical-shadow md:mt-16">
             <div className="absolute top-6 right-6 z-20">
               <span className="material-symbols-outlined text-primary text-3xl">satellite_alt</span>
             </div>
@@ -455,7 +472,7 @@ export default function Home() {
           </div>
 
           {/* Card 3 */}
-          <div className="shrink-0 w-[min(85vw,420px)] bg-surface-container-high ghost-border relative group h-[460px] flex flex-col justify-end p-8 overflow-hidden tactical-shadow">
+          <div className="w-full md:w-[380px] lg:w-[420px] bg-surface-container-high ghost-border relative group h-[400px] md:h-[460px] flex flex-col justify-end p-8 overflow-hidden tactical-shadow">
             <div className="absolute top-6 right-6 z-20">
               <span className="material-symbols-outlined text-primary text-3xl">gpp_bad</span>
             </div>
@@ -475,9 +492,7 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Trailing spacer */}
-          <div className="shrink-0 w-[calc((100vw-80rem)/2+2.5rem)] hidden xl:block" />
-        </HorizontalScroll>
+        </div>
       </section>
 
       {/* ─── Circular Cards Section ─── */}

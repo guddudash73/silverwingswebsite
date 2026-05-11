@@ -85,11 +85,15 @@ export default function DroneSequence() {
             </span>
           </div>
         )}
-        <canvas
-          ref={canvasRef}
-          className="w-full h-full object-cover opacity-80"
-        />
-        {/* Gradients to blend smoothly into adjacent sections */}
+        <div className="w-full max-w-[1200px] aspect-[4/3] md:aspect-auto md:w-full md:h-full relative flex items-center justify-center">
+          <canvas
+            ref={canvasRef}
+            className="w-full h-full object-cover opacity-80"
+            style={{ WebkitMaskImage: 'radial-gradient(ellipse at center, black 30%, transparent 70%)', maskImage: 'radial-gradient(ellipse at center, black 30%, transparent 70%)' }}
+          />
+        </div>
+        {/* Gradients to blend smoothly into adjacent sections and mask the video background edge */}
+        <div className="absolute inset-0 pointer-events-none z-10 shadow-[inset_0_0_100px_60px_#000] max-md:shadow-[inset_0_0_60px_40px_#000]" />
         <div className="absolute inset-0 bg-linear-to-b from-[#0a0a0a] via-transparent to-[#050505] pointer-events-none z-10" />
         
         {/* Attractive HUD overlay elements */}
@@ -114,7 +118,7 @@ export default function DroneSequence() {
         </div>
 
         {/* Textual overlay at top left */}
-        <div className="absolute top-10 left-6 md:left-10 z-30 pointer-events-none">
+        <div className="absolute top-24 md:top-10 left-6 md:left-10 z-30 pointer-events-none">
           <span className="text-[10px] text-tertiary font-mono tracking-widest mb-2 block text-[#a3d900]">
             SYS.SEQ.INIT
           </span>
@@ -141,7 +145,7 @@ export default function DroneSequence() {
         {/* Post-assembly Data Block */}
         <motion.div 
           style={{ opacity: postAssemblyOpacity, y: postAssemblyY }}
-          className="absolute top-1/2 -translate-y-1/2 right-6 md:right-20 w-72 md:w-80 z-30 pointer-events-none"
+          className="absolute top-1/2 -translate-y-1/2 right-6 md:right-20 w-72 md:w-80 z-30 pointer-events-none max-md:top-auto max-md:bottom-12 max-md:left-1/2 max-md:-translate-x-1/2 max-md:translate-y-0"
         >
           <div className="bg-[#050505]/80 backdrop-blur-md border border-[#a3d900]/30 p-6 shadow-[0_0_30px_rgba(163,217,0,0.15)] relative overflow-hidden">
             {/* Decorative corner */}

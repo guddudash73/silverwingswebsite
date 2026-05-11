@@ -91,7 +91,7 @@ export default function DroneAssemblySection() {
 
         <motion.div
           style={{ rotate: globalRotate }}
-          className="relative w-[600px] h-[600px] flex items-center justify-center"
+          className="relative w-[600px] h-[600px] flex items-center justify-center max-md:scale-[0.6]"
         >
           {/* Main SVG Container */}
           <svg viewBox="0 0 400 400" className="w-[500px] h-[500px] overflow-visible">
@@ -262,8 +262,8 @@ export default function DroneAssemblySection() {
           <div className="h-[50vh]" />
 
           {rows.map((row) => (
-            <div key={row.id} className="relative w-full border-t border-white/10 py-32 flex items-center bg-transparent">
-              <div className="w-1/2 md:w-[35%] flex gap-6 md:gap-8 items-start">
+            <div key={row.id} className="relative w-full border-t border-white/10 py-24 md:py-32 flex flex-col md:flex-row items-start md:items-center bg-transparent gap-6 md:gap-0">
+              <div className="w-full md:w-[35%] flex gap-4 md:gap-8 items-start">
                 <div className="w-10 h-10 shrink-0 rounded-full border border-[#a3d900] flex items-center justify-center text-[#a3d900] text-xs font-mono font-bold mt-1 shadow-[0_0_10px_rgba(163,217,0,0.2)] bg-black/50 backdrop-blur-md">
                   {row.id}
                 </div>
@@ -272,7 +272,7 @@ export default function DroneAssemblySection() {
                 </h3>
               </div>
               <div className="hidden md:block w-[30%]" />
-              <div className="w-1/2 md:w-[35%] flex justify-end">
+              <div className="w-full md:w-[35%] flex md:justify-end mt-4 md:mt-0">
                 <p className="text-sm md:text-base text-gray-400 font-body leading-relaxed pr-0 md:pr-12 text-left bg-black/40 p-4 rounded-xl backdrop-blur-sm">
                   {row.description}
                 </p>
